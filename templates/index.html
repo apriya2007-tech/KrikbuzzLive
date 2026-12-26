@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Krikbuzz Live - Live Cricket Score</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">🏏 Krikbuzz Live</div>
+        <div class="live-status">
+            <span class="live-dot"></span>
+            LIVE CRICKET
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Live Cricket Updates</h1>
+            <p>Follow every run, wicket and ball in real time.</p>
+        </section>
+
+        <!-- LIVE SCOREBOARD -->
+        <section class="score-card">
+
+            <div class="match-heading">
+                <span>LIVE MATCH</span>
+                <h2>India vs Australia</h2>
+                <p>Demo Cricket Match</p>
+            </div>
+
+            <div class="score-display">
+                <h3 id="team-name">India</h3>
+
+                <div class="score">
+                    <span id="runs">0</span>
+                    /
+                    <span id="wickets">0</span>
+                </div>
+
+                <p>Overs: <span id="overs">0.0</span></p>
+                <p>Run Rate: <span id="run-rate">0.00</span></p>
+            </div>
+
+            <div class="connection-status" id="connection-status">
+                Connecting to live server...
+            </div>
+
+        </section>
+
+        <!-- BALL BY BALL -->
+        <section class="ball-section">
+            <h2>Ball by Ball Updates</h2>
+
+            <div id="ball-updates" class="ball-updates">
+                Waiting for live updates...
+            </div>
+        </section>
+
+        <!-- MATCH COMMENTARY -->
+        <section class="ball-section">
+            <h2>🏏 Match Commentary</h2>
+
+            <button onclick="loadCommentary()">
+                Get Latest Commentary
+            </button>
+
+            <div id="commentary-result">
+                Click to view the latest commentary.
+            </div>
+        </section>
+
+        <!-- ASK THE MATCH -->
+        <section class="ball-section">
+            <h2>🤖 Ask the Match</h2>
+
+            <input
+                type="text"
+                id="match-question"
+                placeholder="Ask about score, wickets or run rate..."
+            >
+
+            <button onclick="askMatch()">
+                Ask Question
+            </button>
+
+            <div id="ask-result"></div>
+        </section>
+
+        <!-- PREDICTIONS -->
+        <section class="ball-section">
+            <h2>🏆 Match Predictions</h2>
+
+            <p>Who do you think will win?</p>
+
+            <select id="predicted-winner">
+                <option value="India">India</option>
+                <option value="Australia">Australia</option>
+            </select>
+
+            <button onclick="submitPrediction()">
+                Submit Prediction
+            </button>
+
+            <div id="prediction-result"></div>
+        </section>
+
+        <!-- LEADERBOARD -->
+        <section class="ball-section">
+            <h2>🥇 Leaderboard</h2>
+
+            <button onclick="loadLeaderboard()">
+                View Leaderboard
+            </button>
+
+            <div id="leaderboard-result"></div>
+        </section>
+
+        <!-- FAN CHAT -->
+        <section class="ball-section">
+            <h2>💬 Fan Chat</h2>
+
+            <input
+                type="text"
+                id="chat-message"
+                placeholder="Write your message..."
+            >
+
+            <button onclick="sendChatMessage()">
+                Send Message
+            </button>
+
+            <div id="chat-result"></div>
+
+            <button onclick="loadChat()">
+                Refresh Chat
+            </button>
+
+            <div id="chat-messages"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Krikbuzz Live | Real-Time Cricket Scoreboard</p>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+
+</body>
+</html>

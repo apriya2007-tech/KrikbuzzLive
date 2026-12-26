@@ -1,0 +1,316 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Navigation */
+
+.navbar {
+    background: #102a43;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.live-status {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* Main container */
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #102a43;
+}
+
+.welcome p {
+    color: #64748b;
+}
+
+/* Score card */
+
+.score-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.match-heading span {
+    color: #16a34a;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.match-heading h2 {
+    margin: 12px 0 6px;
+    font-size: 26px;
+}
+
+.match-heading p {
+    color: #64748b;
+}
+
+.score-display {
+    margin-top: 30px;
+    padding: 25px;
+    background: #eaf2ff;
+    border-radius: 12px;
+}
+
+.score-display h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.score {
+    font-size: 48px;
+    font-weight: bold;
+    color: #102a43;
+    margin-bottom: 10px;
+}
+
+.score-display p {
+    margin: 8px;
+    color: #475569;
+}
+
+/* Connection status */
+
+.connection-status {
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Ball updates */
+
+.ball-section {
+    background: white;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.ball-section h2 {
+    margin-bottom: 18px;
+    color: #102a43;
+}
+
+.ball-updates {
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    min-height: 60px;
+    color: #475569;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 18px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .score-card {
+        padding: 20px;
+    }
+
+    .score {
+        font-size: 38px;
+    }
+}
+
+/* =================================
+   KRICKBUZZ LIVE - FEATURE SECTIONS
+================================= */
+
+.feature-section {
+    background: #ffffff;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.feature-section h2 {
+    color: #102a43;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.feature-section input,
+.feature-section select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.feature-section input:focus,
+.feature-section select:focus {
+    border-color: #2563eb;
+}
+
+.feature-section button {
+    background: #102a43;
+    color: white;
+    padding: 12px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.feature-section button:hover {
+    background: #2563eb;
+}
+
+.feature-result {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+#chat-messages {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#chat-messages p,
+#leaderboard-result p {
+    padding: 9px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+#ball-updates {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.feature-section button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* =================================
+   MOBILE RESPONSIVE IMPROVEMENTS
+================================= */
+
+@media (max-width: 600px) {
+    .feature-section {
+        padding: 18px;
+        margin-top: 18px;
+    }
+
+    .feature-section h2 {
+        font-size: 19px;
+    }
+
+    .feature-section input,
+    .feature-section select {
+        font-size: 16px;
+    }
+
+    .feature-section button {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .score-display {
+        padding: 18px 10px;
+    }
+
+    .match-heading h2 {
+        font-size: 21px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .live-status {
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 20px 12px;
+    }
+}
