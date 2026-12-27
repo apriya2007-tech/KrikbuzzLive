@@ -95,44 +95,42 @@ async function apiRequest(url, options = {}) {
 }
 
 
-// ===============================
-// SIGNUP
-// ===============================
-
-async function signupUser() {
-    const name = document.getElementById("signup-name")?.value.trim();
-    const email = document.getElementById("signup-email")?.value.trim();
-    const password = document.getElementById("signup-password")?.value;
+async function registerUser() {
+    const name = document.getElementById("auth-name").value.trim();
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
     const result = document.getElementById("auth-result");
 
     if (!name || !email || !password) {
-        result.textContent = "Please complete all signup fields.";
+        result.textContent = "Please complete all fields.";
         return;
     }
 
     try {
-        const data = await apiRequest("/api/auth/signup", {
+        const data = await apiRequest("/api/auth/register", {
             method: "POST",
             body: JSON.stringify({ name, email, password })
         });
 
-        sessionStorage.setItem("krikbuzz_token", data.token);
-        sessionStorage.setItem("krikbuzz_user", JSON.stringify(data.user));
+        const token = data.token || data.access_token;
 
-        result.textContent = `Welcome, ${data.user.name}! Signup successful.`;
+        if (token) {
+            sessionStorage.setItem("krikbuzz_token", token);
+        }
+
+        if (data.user) {
+            sessionStorage.setItem("krikbuzz_user", JSON.stringify(data.user));
+        }
+
+        result.textContent = "Registration successful! You can now log in.";
     } catch (error) {
         result.textContent = error.message;
     }
 }
 
-
-// ===============================
-// LOGIN
-// ===============================
-
 async function loginUser() {
-    const email = document.getElementById("login-email")?.value.trim();
-    const password = document.getElementById("login-password")?.value;
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
     const result = document.getElementById("auth-result");
 
     if (!email || !password) {
@@ -146,15 +144,23 @@ async function loginUser() {
             body: JSON.stringify({ email, password })
         });
 
-        sessionStorage.setItem("krikbuzz_token", data.token);
-        sessionStorage.setItem("krikbuzz_user", JSON.stringify(data.user));
+        const token = data.token || data.access_token;
 
-        result.textContent = `Welcome back, ${data.user.name}!`;
+        if (!token) {
+            throw new Error("Login response did not contain a token.");
+        }
+
+        sessionStorage.setItem("krikbuzz_token", token);
+
+        if (data.user) {
+            sessionStorage.setItem("krikbuzz_user", JSON.stringify(data.user));
+        }
+
+        result.textContent = "Login successful! You can submit predictions and chat.";
     } catch (error) {
         result.textContent = error.message;
     }
 }
-
 
 // ===============================
 // LOGOUT

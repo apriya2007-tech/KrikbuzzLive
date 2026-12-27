@@ -20,6 +20,38 @@
     </header>
 
     <main class="container">
+        <!-- USER AUTHENTICATION -->
+        <section class="ball-section">
+            <h2>🔐 Account Login / Register</h2>
+
+            <input
+                type="text"
+                id="auth-name"
+                placeholder="Enter your name"
+            >
+
+            <input
+                type="email"
+                id="auth-email"
+                placeholder="Enter your email"
+            >
+
+            <input
+                type="password"
+                id="auth-password"
+                placeholder="Enter your password"
+            >
+
+            <button onclick="registerUser()">
+                Sign Up
+            </button>
+
+            <button onclick="loginUser()">
+                Login
+            </button>
+
+            <div id="auth-result"></div>
+        </section>
 
         <section class="welcome">
             <h1>Live Cricket Updates</h1>
