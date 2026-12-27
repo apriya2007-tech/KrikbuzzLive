@@ -7,6 +7,7 @@ venv/
 # Private environment settings
 .env
 .env.*
+!.env.example
 
 # Local databases
 *.db
