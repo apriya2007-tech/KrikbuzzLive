@@ -107,7 +107,7 @@ async function registerUser() {
     }
 
     try {
-        const data = await apiRequest("/api/auth/register", {
+        const data = await apiRequest("/api/auth/signup", {
             method: "POST",
             body: JSON.stringify({ name, email, password })
         });
