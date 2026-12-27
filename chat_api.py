@@ -6,7 +6,7 @@ from database import get_db
 from models import User, ChatMessage
 from match_models import Match
 from auth import current_user
-from moderation import moderate_message
+from ai_service import moderate_fan_message
 
 router = APIRouter(
     prefix="/api/chat",
@@ -43,7 +43,7 @@ def send_message(
             detail="Message cannot be empty"
         )
 
-    moderation_result = moderate_message(message_text)
+    moderation_result = moderate_fan_message(message_text)
 
     if not moderation_result["approved"]:
         raise HTTPException(
